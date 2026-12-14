@@ -52,19 +52,19 @@ export const BiDashboardPreview: React.FC<BiDashboardPreviewProps> = ({ compact 
   const maxVal = Math.max(...active.rows.map((r) => r.value));
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-[#1E2D4A] bg-white dark:bg-[#0B1324] p-5">
+    <div className="rounded-[14px] border border-[#DFE4EB] dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
+          <p className="text-xs font-semibold text-[#173DA3] dark:text-[#7EA2FF]">
             BI Report Structure Prototype (Sample Template Values)
           </p>
-          <h4 className="text-base font-semibold text-slate-900 dark:text-white mt-0.5">
+          <h4 className="text-base font-bold text-[#0B1A30] dark:text-[#EEF3FA] mt-0.5">
             {active.title}
           </h4>
         </div>
 
         {!compact && (
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#070D19] border border-slate-200 dark:border-[#1E2D4A]">
+          <div className="flex items-center gap-1 p-1 rounded-[10px] bg-[#F4F6F9] dark:bg-[#0F1B2E] border border-[#DFE4EB] dark:border-[#1F2E46]">
             {(
               [
                 { id: 'aging', label: 'Expiry Aging' },
@@ -76,10 +76,10 @@ export const BiDashboardPreview: React.FC<BiDashboardPreviewProps> = ({ compact 
                 key={tab.id}
                 type="button"
                 onClick={() => setMode(tab.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-[8px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   mode === tab.id
-                    ? 'bg-blue-600 text-white'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-[#0B1F3F] text-white dark:bg-[#1F4FD1]'
+                    : 'text-[#5B687A] dark:text-[#96A3B6] hover:text-[#0B1A30] dark:hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -89,7 +89,7 @@ export const BiDashboardPreview: React.FC<BiDashboardPreviewProps> = ({ compact 
         )}
       </div>
 
-      <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">{active.subtitle}</p>
+      <p className="text-xs text-[#5B687A] dark:text-[#96A3B6] mb-4">{active.subtitle}</p>
 
       <div className="space-y-3.5">
         {active.rows.map((row) => {
@@ -97,22 +97,22 @@ export const BiDashboardPreview: React.FC<BiDashboardPreviewProps> = ({ compact 
           return (
             <div
               key={row.label}
-              className="p-3 rounded-lg bg-slate-50 dark:bg-[#070D19] border border-slate-200 dark:border-[#1E2D4A]"
+              className="p-3 rounded-[10px] bg-[#F4F6F9] dark:bg-[#0F1B2E] border border-[#DFE4EB] dark:border-[#1F2E46]"
             >
               <div className="flex items-baseline justify-between gap-4 text-sm">
-                <span className="font-medium text-slate-800 dark:text-slate-200">{row.label}</span>
-                <span className="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400 tabular-nums shrink-0">
+                <span className="font-medium text-[#0B1A30] dark:text-[#EEF3FA]">{row.label}</span>
+                <span className="font-mono text-xs font-semibold text-[#173DA3] dark:text-[#7EA2FF] tabular-nums shrink-0">
                   {row.value} {row.unit}
                 </span>
               </div>
-              <div className="mt-2 h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div className="mt-2 h-2 w-full rounded-full bg-[#DFE4EB] dark:bg-[#1F2E46] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-blue-600 dark:bg-blue-500 transition-all duration-300"
+                  className="h-full rounded-full bg-[#1F4FD1] dark:bg-[#7EA2FF] transition-all duration-300"
                   style={{ width: `${pct}%` }}
                 />
               </div>
               {!compact && (
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5">{row.note}</p>
+                <p className="text-xs text-[#5B687A] dark:text-[#96A3B6] mt-1.5">{row.note}</p>
               )}
             </div>
           );

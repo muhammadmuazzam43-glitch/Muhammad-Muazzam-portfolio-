@@ -3,11 +3,20 @@ import express, { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import {
+  computeDbmsSummary,
+  createInitialDbmsData,
+  executeAddProductTransaction,
+  executeStockMovementTransaction,
+  readDbmsDatabase,
+  writeDbmsDatabase,
+} from './server/dbmsStore.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PERMANENT_PORTRAIT_URL = '/assets/aistudio/IMG-20260929-WA0007_3fbcb075.jpg';
+const DEFAULT_GITHUB_USERNAME = 'muhammadmuazzam43-glitch';
 const WORKSPACE_DIR = path.resolve(__dirname, 'workspace');
 const CONFIG_FILE_PATH = path.resolve(WORKSPACE_DIR, 'portfolio-config.json');
 
@@ -90,7 +99,7 @@ function getSafeConfigPath(): string {
 function readPersistedConfig(): PersistedPortfolioConfig {
   const defaults: PersistedPortfolioConfig = {
     portraitUrl: PERMANENT_PORTRAIT_URL,
-    githubUsername: '',
+    githubUsername: DEFAULT_GITHUB_USERNAME,
     linkedinUrl: '',
     updatedAt: new Date().toISOString(),
   };
@@ -162,22 +171,33 @@ function extractGithubUsername(input: string): string | null {
 }
 
 async function fetchGitHubProfileData(username: string): Promise<GitHubIntegrationPayload> {
-  const headers: Record<string, string> = {
+  const baseHeaders: Record<string, string> = {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'Muhammad-Muazzam-Portfolio/1.0',
   };
 
-  if (process.env.GITHUB_TOKEN && process.env.GITHUB_TOKEN.trim().length > 0) {
-    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN.trim()}`;
-  }
+  const token = process.env.GITHUB_TOKEN?.trim();
+  const hasToken = Boolean(token && !/^MY_GITHUB_TOKEN/i.test(token));
+  const authHeaders: Record<string, string> = hasToken
+    ? { ...baseHeaders, Authorization: `Bearer ${token}` }
+    : baseHeaders;
 
   const encoded = encodeURIComponent(username);
-  const [userResp, reposResp] = await Promise.all([
-    fetch(`https://api.github.com/users/${encoded}`, { headers }),
-    fetch(`https://api.github.com/users/${encoded}/repos?sort=updated&per_page=100&type=owner`, {
-      headers,
-    }),
+  const userUrl = `https://api.github.com/users/${encoded}`;
+  const reposUrl = `https://api.github.com/users/${encoded}/repos?sort=updated&per_page=100&type=owner`;
+
+  let [userResp, reposResp] = await Promise.all([
+    fetch(userUrl, { headers: authHeaders }),
+    fetch(reposUrl, { headers: authHeaders }),
   ]);
+
+  // If a stale or invalid token causes 401, retry unauthenticated for public GitHub data
+  if (hasToken && (userResp.status === 401 || reposResp.status === 401)) {
+    [userResp, reposResp] = await Promise.all([
+      fetch(userUrl, { headers: baseHeaders }),
+      fetch(reposUrl, { headers: baseHeaders }),
+    ]);
+  }
 
   if (userResp.status === 404) {
     const err = new Error(`GitHub user "${username}" was not found.`);
@@ -186,7 +206,7 @@ async function fetchGitHubProfileData(username: string): Promise<GitHubIntegrati
   }
 
   if (userResp.status === 403 || userResp.status === 429 || reposResp.status === 403 || reposResp.status === 429) {
-    const err = new Error('GitHub API rate limit reached. Please try again in a few minutes or add GITHUB_TOKEN.');
+    const err = new Error('GitHub API rate limit reached. Please try again in a few minutes.');
     (err as Error & { statusCode?: number }).statusCode = 429;
     throw err;
   }
@@ -415,6 +435,92 @@ async function startServer() {
       id: submission.id,
       receivedAt: submission.submittedAt,
       deliveryMode: 'validated-api-inbox',
+    });
+  });
+
+  app.get('/api/dbms/state', (_req: Request, res: Response) => {
+    const db = readDbmsDatabase();
+    const summary = computeDbmsSummary(db);
+    res.json({ ok: true, db, summary });
+  });
+
+  app.post('/api/dbms/products', (req: Request, res: Response) => {
+    const body = req.body ?? {};
+    const result = executeAddProductTransaction({
+      skuCode: String(body.skuCode || ''),
+      productName: String(body.productName || ''),
+      categoryId: Number(body.categoryId),
+      supplierId: Number(body.supplierId),
+      unitPrice: Number(body.unitPrice),
+      reorderPoint: Number(body.reorderPoint),
+      initialQty: Number(body.initialQty || 0),
+      warehouseId: Number(body.warehouseId || 1),
+      expiryDate: String(body.expiryDate || ''),
+    });
+
+    if (!result.ok) {
+      res.status(result.statusCode).json({
+        ok: false,
+        error: result.error,
+        sqlExecuted: result.sqlExecuted,
+      });
+      return;
+    }
+
+    res.status(201).json({
+      ok: true,
+      message: result.message,
+      sqlExecuted: result.sqlExecuted,
+      tablesTouched: result.tablesTouched,
+      db: result.db,
+      summary: computeDbmsSummary(result.db),
+    });
+  });
+
+  app.post('/api/dbms/transactions', (req: Request, res: Response) => {
+    const body = req.body ?? {};
+    const mvType =
+      body.movementType === 'IN' || body.movementType === 'OUT' || body.movementType === 'EXPIRED'
+        ? body.movementType
+        : 'OUT';
+
+    const result = executeStockMovementTransaction({
+      batchId: Number(body.batchId),
+      movementType: mvType,
+      quantity: Number(body.quantity),
+      actorRole: String(body.actorRole || 'pos_operator'),
+      referenceNote: String(body.referenceNote || ''),
+    });
+
+    if (!result.ok) {
+      res.status(result.statusCode).json({
+        ok: false,
+        error: result.error,
+        sqlExecuted: result.sqlExecuted,
+      });
+      return;
+    }
+
+    res.status(201).json({
+      ok: true,
+      message: result.message,
+      sqlExecuted: result.sqlExecuted,
+      tablesTouched: result.tablesTouched,
+      db: result.db,
+      summary: computeDbmsSummary(result.db),
+    });
+  });
+
+  app.post('/api/dbms/reset', (_req: Request, res: Response) => {
+    const fresh = createInitialDbmsData();
+    writeDbmsDatabase(fresh);
+    res.json({
+      ok: true,
+      message: 'Sample FMCG database restored to verified baseline.',
+      sqlExecuted: 'TRUNCATE stock_movements, sales_transactions, product_batches, products RESTART IDENTITY CASCADE;\n-- Seeded clean baseline dataset',
+      tablesTouched: ['products', 'product_batches', 'stock_movements', 'sales_transactions'],
+      db: fresh,
+      summary: computeDbmsSummary(fresh),
     });
   });
 

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Plus, Search } from 'lucide-react';
+import { ArrowUpRight, Database, Plus, Search } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { ProjectCategory } from '../types/portfolio';
 import { EoqModelExplorer } from './visuals/EoqModelExplorer';
@@ -40,43 +40,48 @@ export const ProjectsSection: React.FC = () => {
   }, [data.projects, searchQuery, activeCategory]);
 
   return (
-    <section id="projects" className="py-16 lg:py-24 border-b border-slate-200 dark:border-[#182642]">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <section
+      id="projects"
+      className="py-16 lg:py-24 bg-[#F4F6F9] dark:bg-[#0F1B2E] border-b border-[#DFE4EB] dark:border-[#1F2E46]"
+    >
+      <div className="max-w-[1180px] mx-auto px-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end mb-10">
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-wider text-blue-600 dark:text-blue-400">
-              03. Selected &amp; Ongoing Work
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white mt-1.5">
-              Featured Projects
+            <div className="eyebrow-bar text-[#B0873A] dark:text-[#D4AD62] mb-3">
+              Selected &amp; Ongoing Work
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B1A30] dark:text-[#EEF3FA]">
+              Featured Projects &amp; Case Studies
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
-              Case studies across database architecture, applied mathematical optimization, business intelligence, and statistical learning.
-            </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => openEditorAt('projects')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Add / Manage Projects</span>
-          </button>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 md:justify-self-end">
+            <p className="text-sm text-[#5B687A] dark:text-[#96A3B6] max-w-md">
+              Database systems, mathematical optimization models, business intelligence workflows, and machine learning studies.
+            </p>
+            <button
+              type="button"
+              onClick={() => openEditorAt('projects')}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-[#1F4FD1] hover:bg-[#173DA3] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Manage Projects</span>
+            </button>
+          </div>
         </div>
 
-        {/* Search & Filter Toolbar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
-          <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0A1222] border border-slate-200 dark:border-[#182642]">
+        {/* Filter & Search Toolbar */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-9">
+          <div className="flex flex-wrap items-center gap-1 p-1 rounded-[10px] bg-white dark:bg-[#0A1322] border border-[#DFE4EB] dark:border-[#1F2E46]">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-[7px] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   activeCategory === cat
-                    ? 'bg-blue-600 text-white'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                    ? 'bg-[#0B1F3F] dark:bg-[#1F4FD1] text-white'
+                    : 'text-[#5B687A] dark:text-[#96A3B6] hover:text-[#0B1A30] dark:hover:text-white'
                 }`}
               >
                 {cat}
@@ -85,21 +90,21 @@ export const ProjectsSection: React.FC = () => {
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#8A95A5] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search projects or tools..."
               aria-label="Search projects"
-              className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-[#182642] bg-white dark:bg-[#0A1222] text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
+              className="w-full pl-9 pr-3 py-2 rounded-[10px] border border-[#DFE4EB] dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-sm text-[#0B1A30] dark:text-[#EEF3FA] placeholder:text-[#8A95A5] focus:outline-none focus:border-[#1F4FD1]"
             />
           </div>
         </div>
 
         {filteredProjects.length === 0 ? (
-          <div className="p-12 text-center rounded-xl border border-slate-200 dark:border-[#182642] bg-white dark:bg-[#0A1222]">
-            <p className="text-base font-medium text-slate-900 dark:text-white">
+          <div className="p-12 text-center rounded-[14px] border border-[#DFE4EB] dark:border-[#1F2E46] bg-white dark:bg-[#0A1322]">
+            <p className="text-base font-medium text-[#0B1A30] dark:text-[#EEF3FA]">
               No projects matched “{searchQuery}”.
             </p>
             <button
@@ -108,30 +113,29 @@ export const ProjectsSection: React.FC = () => {
                 setSearchQuery('');
                 setActiveCategory('All');
               }}
-              className="mt-3 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+              className="mt-3 text-sm font-semibold text-[#173DA3] dark:text-[#A9C0FF] hover:underline cursor-pointer"
             >
               Reset filters
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {filteredProjects.map((project, index) => {
               const isFlagship = index === 0 && activeCategory === 'All' && !searchQuery;
               return (
                 <article
                   key={project.id}
-                  className={`rounded-2xl border border-slate-200 dark:border-[#182642] bg-white dark:bg-[#0A1222] overflow-hidden flex flex-col justify-between transition-colors hover:border-blue-500/60 ${
+                  className={`rounded-[14px] border border-[#DFE4EB] dark:border-[#1F2E46] hover:border-[#C9D1DC] dark:hover:border-[#2B3D5A] bg-white dark:bg-[#0A1322] overflow-hidden flex flex-col justify-between transition-all hover:shadow-[0_1px_2px_rgba(11,26,48,0.05),0_8px_24px_rgba(11,26,48,0.06)] ${
                     isFlagship ? 'lg:col-span-2' : ''
                   }`}
                 >
                   <div className={`grid grid-cols-1 ${isFlagship ? 'lg:grid-cols-12' : ''} gap-0`}>
-                    {/* Visual Preview Slot */}
                     <div
                       className={`${
                         isFlagship ? 'lg:col-span-6' : ''
-                      } bg-slate-50 dark:bg-[#050B16] border-b ${
+                      } bg-[#F4F6F9] dark:bg-[#07101E] border-b ${
                         isFlagship ? 'lg:border-b-0 lg:border-r' : ''
-                      } border-slate-200 dark:border-[#182642] p-4 flex items-center justify-center`}
+                      } border-[#DFE4EB] dark:border-[#1F2E46] p-4 flex items-center justify-center`}
                     >
                       {project.heroImageUrl && !brokenImages[project.id] ? (
                         <img
@@ -141,7 +145,7 @@ export const ProjectsSection: React.FC = () => {
                           onError={() =>
                             setBrokenImages((prev) => ({ ...prev, [project.id]: true }))
                           }
-                          className="w-full h-full max-h-80 object-cover rounded-lg border border-slate-200 dark:border-[#182642]"
+                          className="w-full h-full max-h-80 object-cover rounded-[10px] border border-[#DFE4EB] dark:border-[#1F2E46]"
                         />
                       ) : project.visualType === 'eoq' ? (
                         <div className="w-full">
@@ -156,27 +160,26 @@ export const ProjectsSection: React.FC = () => {
                           <MlDecisionExplorer compact />
                         </div>
                       ) : (
-                        <div className="w-full h-56 rounded-lg bg-gradient-to-br from-[#0A1222] to-[#111C33] border border-[#182642] flex flex-col items-center justify-center p-6 text-center">
-                          <span className="font-mono text-xs text-blue-400">
+                        <div className="w-full h-56 rounded-[10px] bg-gradient-to-br from-[#0B1F3F] to-[#12305C] border border-white/10 flex flex-col items-center justify-center p-6 text-center">
+                          <span className="font-mono text-xs text-[#D8B56F]">
                             Project {project.number}
                           </span>
-                          <p className="font-display text-lg font-semibold text-white mt-2">
+                          <p className="font-display text-lg font-bold text-white mt-2">
                             {project.title}
                           </p>
                         </div>
                       )}
                     </div>
 
-                    {/* Details Slot */}
                     <div
                       className={`${
                         isFlagship ? 'lg:col-span-6' : ''
                       } p-6 sm:p-8 flex flex-col justify-between`}
                     >
                       <div>
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                          <span className="font-mono text-blue-600 dark:text-blue-400 font-semibold">
-                            Project {project.number}
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#5B687A] dark:text-[#96A3B6]">
+                          <span className="font-display font-extrabold text-[#173DA3] dark:text-[#A9C0FF] tracking-wide">
+                            PROJECT {project.number}
                           </span>
                           <span aria-hidden="true">·</span>
                           <span>{project.category}</span>
@@ -184,18 +187,18 @@ export const ProjectsSection: React.FC = () => {
                           <span>{project.statusLabel}</span>
                         </div>
 
-                        <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-950 dark:text-white mt-3 leading-snug">
+                        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0B1A30] dark:text-[#EEF3FA] mt-3 leading-snug">
                           {project.title}
                         </h3>
 
-                        <p className="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                        <p className="text-sm sm:text-[15px] text-[#2A3648] dark:text-[#C9D3E1] mt-3 leading-relaxed">
                           {project.summary}
                         </p>
 
-                        <div className="mt-5 pt-4 border-t border-slate-200 dark:border-[#1E2D4A] flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                        <div className="mt-5 pt-4 border-t border-[#DFE4EB] dark:border-[#1F2E46] flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5B687A] dark:text-[#96A3B6]">
                           {project.technologies.map((tech, tIdx) => (
                             <React.Fragment key={tech}>
-                              <span className="font-mono text-slate-700 dark:text-slate-300">
+                              <span className="font-mono text-[#0B1A30] dark:text-[#EEF3FA]">
                                 {tech}
                               </span>
                               {tIdx < project.technologies.length - 1 && (
@@ -206,15 +209,25 @@ export const ProjectsSection: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="mt-6 pt-4 flex items-center justify-between gap-4">
+                      <div className="mt-6 pt-3 flex flex-wrap items-center gap-4">
                         <button
                           type="button"
                           onClick={() => navigate(`/projects/${project.slug}`)}
-                          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-500 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#173DA3] dark:text-[#A9C0FF] hover:underline cursor-pointer"
                         >
-                          <span>View Full Project Details</span>
+                          <span>View full case study</span>
                           <ArrowUpRight className="w-4 h-4" />
                         </button>
+                        {project.visualType === 'fmcg' && (
+                          <button
+                            type="button"
+                            onClick={() => navigate('/#dbms-preview')}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[9px] bg-[#0B1F3F] hover:bg-[#142D57] dark:bg-[#1F4FD1] dark:hover:bg-[#173DA3] text-white text-xs font-semibold transition-colors cursor-pointer"
+                          >
+                            <Database className="w-3.5 h-3.5" />
+                            <span>Launch Live DBMS Preview</span>
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>

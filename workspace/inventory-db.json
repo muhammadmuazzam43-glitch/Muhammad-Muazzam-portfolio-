@@ -1,0 +1,272 @@
+{
+  "categories": [
+    {
+      "category_id": 1,
+      "category_name": "Dairy & Cold Chain"
+    },
+    {
+      "category_id": 2,
+      "category_name": "Dry Staples & Grains"
+    },
+    {
+      "category_id": 3,
+      "category_name": "Beverages"
+    },
+    {
+      "category_id": 4,
+      "category_name": "Personal Care"
+    }
+  ],
+  "warehouses": [
+    {
+      "warehouse_id": 1,
+      "warehouse_name": "Multan Central Hub A",
+      "city": "Multan"
+    },
+    {
+      "warehouse_id": 2,
+      "warehouse_name": "South Punjab Depot B",
+      "city": "Multan"
+    }
+  ],
+  "suppliers": [
+    {
+      "supplier_id": 1,
+      "supplier_name": "Indus Dairy Cooperative",
+      "avg_lead_days": 2.2,
+      "on_time_rate": 96,
+      "is_active": true
+    },
+    {
+      "supplier_id": 2,
+      "supplier_name": "Chenab Agro Mills",
+      "avg_lead_days": 4.5,
+      "on_time_rate": 92,
+      "is_active": true
+    },
+    {
+      "supplier_id": 3,
+      "supplier_name": "Ravi Beverage Distributors",
+      "avg_lead_days": 5.8,
+      "on_time_rate": 88,
+      "is_active": true
+    },
+    {
+      "supplier_id": 4,
+      "supplier_name": "National Care Logistics",
+      "avg_lead_days": 8.5,
+      "on_time_rate": 84,
+      "is_active": true
+    }
+  ],
+  "products": [
+    {
+      "product_id": 1,
+      "sku_code": "SKU-DAIRY-101",
+      "product_name": "UHT Full Cream Milk 1L",
+      "category_id": 1,
+      "supplier_id": 1,
+      "unit_price": 290,
+      "reorder_point": 40
+    },
+    {
+      "product_id": 2,
+      "sku_code": "SKU-GRAIN-204",
+      "product_name": "Basmati Rice 5kg Pack",
+      "category_id": 2,
+      "supplier_id": 2,
+      "unit_price": 1650,
+      "reorder_point": 25
+    },
+    {
+      "product_id": 3,
+      "sku_code": "SKU-BEV-309",
+      "product_name": "Citrus Mineral Drink 500ml",
+      "category_id": 3,
+      "supplier_id": 3,
+      "unit_price": 110,
+      "reorder_point": 60
+    },
+    {
+      "product_id": 4,
+      "sku_code": "SKU-CARE-412",
+      "product_name": "Herbal Hand Wash 250ml",
+      "category_id": 4,
+      "supplier_id": 4,
+      "unit_price": 420,
+      "reorder_point": 20
+    },
+    {
+      "product_id": 5,
+      "sku_code": "SKU-DAIRY-118",
+      "product_name": "Cultured Yogurt Tub 500g",
+      "category_id": 1,
+      "supplier_id": 1,
+      "unit_price": 240,
+      "reorder_point": 30
+    }
+  ],
+  "product_batches": [
+    {
+      "batch_id": 1,
+      "batch_code": "B-MLK-2612A",
+      "product_id": 1,
+      "warehouse_id": 1,
+      "expiry_date": "2026-12-26",
+      "qty_available": 18
+    },
+    {
+      "batch_id": 2,
+      "batch_code": "B-MLK-2702B",
+      "product_id": 1,
+      "warehouse_id": 2,
+      "expiry_date": "2027-02-16",
+      "qty_available": 16
+    },
+    {
+      "batch_id": 3,
+      "batch_code": "B-RIC-2708A",
+      "product_id": 2,
+      "warehouse_id": 1,
+      "expiry_date": "2027-07-12",
+      "qty_available": 48
+    },
+    {
+      "batch_id": 4,
+      "batch_code": "B-BEV-2701A",
+      "product_id": 3,
+      "warehouse_id": 2,
+      "expiry_date": "2027-01-07",
+      "qty_available": 45
+    },
+    {
+      "batch_id": 5,
+      "batch_code": "B-CAR-2711A",
+      "product_id": 4,
+      "warehouse_id": 1,
+      "expiry_date": "2027-10-30",
+      "qty_available": 32
+    },
+    {
+      "batch_id": 6,
+      "batch_code": "B-YOG-2612A",
+      "product_id": 5,
+      "warehouse_id": 1,
+      "expiry_date": "2026-12-21",
+      "qty_available": 22
+    }
+  ],
+  "stock_movements": [
+    {
+      "movement_id": 1,
+      "batch_id": 1,
+      "movement_type": "IN",
+      "quantity_delta": 30,
+      "actor_role": "warehouse_clerk",
+      "reference_note": "PO-1041 Goods Receipt",
+      "recorded_at": "2026-12-14T15:39:03.064Z"
+    },
+    {
+      "movement_id": 2,
+      "batch_id": 1,
+      "movement_type": "OUT",
+      "quantity_delta": -12,
+      "actor_role": "pos_operator",
+      "reference_note": "SALE-9001 Retail Dispatch",
+      "recorded_at": "2026-12-14T15:39:03.064Z"
+    },
+    {
+      "movement_id": 3,
+      "batch_id": 2,
+      "movement_type": "IN",
+      "quantity_delta": 16,
+      "actor_role": "warehouse_clerk",
+      "reference_note": "PO-1044 Depot Transfer Receipt",
+      "recorded_at": "2026-12-14T15:39:03.064Z"
+    },
+    {
+      "movement_id": 4,
+      "batch_id": 3,
+      "movement_type": "IN",
+      "quantity_delta": 60,
+      "actor_role": "warehouse_clerk",
+      "reference_note": "PO-1045 Mill Delivery",
+      "recorded_at": "2026-12-14T15:39:03.064Z"
+    },
+    {
+      "movement_id": 5,
+      "batch_id": 3,
+      "movement_type": "OUT",
+      "quantity_delta": -12,
+      "actor_role": "pos_operator",
+      "reference_note": "SALE-9002 Wholesale Order",
+      "recorded_at": "2026-12-14T15:39:03.064Z"
+    },
+    {
+      "movement_id": 6,
+      "batch_id": 4,
+      "movement_type": "IN",
+      "quantity_delta": 45,
+      "actor_role": "warehouse_clerk",
+      "reference_note": "PO-1048 Beverage Receipt",
+      "recorded_at": "2026-12-14T15:39:03.064Z"
+    },
+    {
+      "movement_id": 7,
+      "batch_id": 5,
+      "movement_type": "IN",
+      "quantity_delta": 32,
+      "actor_role": "warehouse_clerk",
+      "reference_note": "PO-1050 Care Restock",
+      "recorded_at": "2026-12-14T15:39:03.064Z"
+    },
+    {
+      "movement_id": 8,
+      "batch_id": 6,
+      "movement_type": "IN",
+      "quantity_delta": 28,
+      "actor_role": "warehouse_clerk",
+      "reference_note": "PO-1052 Fresh Cold Batch",
+      "recorded_at": "2026-12-14T15:39:03.064Z"
+    },
+    {
+      "movement_id": 9,
+      "batch_id": 6,
+      "movement_type": "OUT",
+      "quantity_delta": -6,
+      "actor_role": "pos_operator",
+      "reference_note": "SALE-9003 Morning Dispatch",
+      "recorded_at": "2026-12-14T15:39:03.064Z"
+    }
+  ],
+  "sales_transactions": [
+    {
+      "sale_id": 1,
+      "warehouse_id": 1,
+      "batch_id": 1,
+      "product_id": 1,
+      "quantity_sold": 12,
+      "total_amount": 3480,
+      "sold_at": "2026-12-14T15:39:03.064Z"
+    },
+    {
+      "sale_id": 2,
+      "warehouse_id": 1,
+      "batch_id": 3,
+      "product_id": 2,
+      "quantity_sold": 12,
+      "total_amount": 19800,
+      "sold_at": "2026-12-14T15:39:03.064Z"
+    },
+    {
+      "sale_id": 3,
+      "warehouse_id": 1,
+      "batch_id": 6,
+      "product_id": 5,
+      "quantity_sold": 6,
+      "total_amount": 1440,
+      "sold_at": "2026-12-14T15:39:03.064Z"
+    }
+  ],
+  "lastUpdatedAt": "2026-12-14T15:39:03.064Z"
+}

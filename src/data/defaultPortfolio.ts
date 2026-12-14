@@ -1,6 +1,8 @@
 import { PortfolioData } from '../types/portfolio';
 
 export const PERMANENT_PORTRAIT_URL = '/assets/aistudio/IMG-20260929-WA0007_3fbcb075.jpg';
+export const PERMANENT_GITHUB_USERNAME = 'muhammadmuazzam43-glitch';
+export const PERMANENT_GITHUB_URL = 'https://github.com/muhammadmuazzam43-glitch';
 
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   profile: {
@@ -15,8 +17,8 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     location: 'Multan, Pakistan',
     email: 'muhammadmuazzam43@gmail.com',
     linkedinUrl: 'https://www.linkedin.com/in/muhammad-muazzam-placeholder',
-    githubUrl: 'https://github.com',
-    githubUsername: '',
+    githubUrl: PERMANENT_GITHUB_URL,
+    githubUsername: PERMANENT_GITHUB_USERNAME,
     careerVision:
       'To become a skilled professional working at the intersection of Mathematics, Data Science, Artificial Intelligence, Business Intelligence, and Software Development.',
     aboutParagraphs: [

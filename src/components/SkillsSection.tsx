@@ -8,58 +8,59 @@ export const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="py-16 lg:py-24 border-b border-slate-200 dark:border-[#182642] bg-slate-50/70 dark:bg-[#070F1E]"
+      className="py-16 lg:py-24 bg-white dark:bg-[#0A1322] border-b border-[#DFE4EB] dark:border-[#1F2E46]"
     >
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+      <div className="max-w-[1180px] mx-auto px-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end mb-12">
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-wider text-blue-600 dark:text-blue-400">
-              02. Technical Capabilities
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white mt-1.5">
-              Technical Skills &amp; Expertise
+            <div className="eyebrow-bar text-[#B0873A] dark:text-[#D4AD62] mb-3">
+              Areas of Expertise
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B1A30] dark:text-[#EEF3FA]">
+              Technical Skills &amp; Analytical Stack
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
-              Core disciplines and technical tools I study and apply across mathematics, relational databases, analytics, and software development.
-            </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => openEditorAt('skills')}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#182642] bg-white dark:bg-[#0A1222] text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-blue-500/60 transition-colors cursor-pointer"
-          >
-            <Pencil className="w-3.5 h-3.5" />
-            <span>Edit Skills</span>
-          </button>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 md:justify-self-end">
+            <p className="text-sm text-[#5B687A] dark:text-[#96A3B6] max-w-md">
+              Disciplines and software tools studied and applied across mathematics, relational databases, BI, and machine learning.
+            </p>
+            <button
+              type="button"
+              onClick={() => openEditorAt('skills')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-[#DFE4EB] dark:border-[#1F2E46] text-xs font-semibold text-[#0B1A30] dark:text-[#EEF3FA] hover:border-[#C9D1DC] dark:hover:border-[#2B3D5A] transition-colors shrink-0 cursor-pointer"
+            >
+              <Pencil className="w-3.5 h-3.5" />
+              <span>Edit Skills</span>
+            </button>
+          </div>
         </div>
 
-        {/* Architectural Specification Matrix */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-slate-200 dark:border-[#182642] rounded-2xl overflow-hidden bg-white dark:bg-[#0A1222]">
+        {/* Executive .grid.g3 Numbered Cards (matching drimranjavaid.com) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {data.skills.map((group, idx) => (
             <div
               key={group.id}
-              className="p-6 sm:p-7 border-r border-b border-slate-200 dark:border-[#182642] flex flex-col justify-between"
+              className="p-6 sm:p-7 rounded-[14px] border border-[#DFE4EB] dark:border-[#1F2E46] hover:border-[#C9D1DC] dark:hover:border-[#2B3D5A] bg-white dark:bg-[#0A1322] transition-colors flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-baseline justify-between gap-3 pb-3 border-b border-slate-200 dark:border-[#182642]">
-                  <h3 className="font-display text-base font-bold text-slate-950 dark:text-white">
-                    {group.title}
-                  </h3>
-                  <span className="font-mono text-xs text-blue-600 dark:text-blue-400 tabular-nums">
-                    0{idx + 1}
-                  </span>
-                </div>
+                <span className="block font-display text-xs font-extrabold tracking-[0.08em] text-[#173DA3] dark:text-[#A9C0FF] mb-4 tabular-nums">
+                  0{idx + 1}
+                </span>
 
-                <p className="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                <h3 className="font-display text-lg font-bold text-[#0B1A30] dark:text-[#EEF3FA]">
+                  {group.title}
+                </h3>
+
+                <p className="text-sm text-[#5B687A] dark:text-[#96A3B6] mt-2 leading-relaxed">
                   {group.description}
                 </p>
 
-                <ul className="mt-5 space-y-2">
+                <ul className="mt-5 pt-4 border-t border-[#DFE4EB] dark:border-[#1F2E46] space-y-2">
                   {group.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="text-sm font-medium text-slate-800 dark:text-slate-200 flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-[#182642]/70 last:border-b-0"
+                      className="text-sm font-medium text-[#0B1A30] dark:text-[#EEF3FA] flex items-center justify-between py-1"
                     >
                       <span>{skill}</span>
                     </li>

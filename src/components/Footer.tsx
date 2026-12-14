@@ -1,98 +1,124 @@
 import React from 'react';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import { PERMANENT_GITHUB_URL, PERMANENT_GITHUB_USERNAME } from '../data/defaultPortfolio';
 
 export const Footer: React.FC = () => {
   const { data, navigate } = usePortfolio();
   const { profile, education } = data;
-  const hasConnectedGithub = Boolean(profile.githubUsername?.trim());
+  const githubHref =
+    profile.githubUrl && profile.githubUrl !== 'https://github.com'
+      ? profile.githubUrl
+      : PERMANENT_GITHUB_URL;
+  const githubHandle = profile.githubUsername?.trim() || PERMANENT_GITHUB_USERNAME;
 
   return (
-    <footer className="border-t border-slate-200 dark:border-[#182642] bg-white dark:bg-[#050B16] py-12 no-print">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-200 dark:border-[#182642]">
-          <div className="md:col-span-5 space-y-2">
-            <p className="font-display text-lg font-extrabold tracking-tight text-slate-950 dark:text-white">
-              {profile.name}
+    <footer className="bg-[#0B1F3F] dark:bg-[#07101E] text-[#A9B7CC] border-t border-white/10 pt-14 pb-10 no-print">
+      <div className="max-w-[1180px] mx-auto px-5">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+          <div className="md:col-span-5 space-y-3">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/');
+              }}
+              className="inline-flex items-center gap-3 text-white font-display font-extrabold tracking-tight"
+            >
+              <span className="w-9 h-9 rounded-[9px] bg-white/10 border border-white/20 grid place-items-center text-sm">
+                MM
+              </span>
+              <span className="text-lg">{profile.name}</span>
+            </a>
+            <p className="text-sm text-[#A9B7CC] leading-relaxed max-w-sm">
+              {education.degree}, {education.department}
+              <br />
+              {education.institution}, {education.location}
             </p>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
-              {education.degree} · {education.institution} (CASPAM). Exploring applied mathematics, database engineering, analytics, and machine learning.
-            </p>
-          </div>
-
-          <div className="md:col-span-4 space-y-2">
-            <p className="text-xs font-semibold text-slate-900 dark:text-white">Navigation</p>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
-              {[
-                { label: 'About', to: '#about' },
-                { label: 'Skills', to: '#skills' },
-                { label: 'Projects', to: '#projects' },
-                { label: 'GitHub', to: '#github' },
-                { label: 'Education', to: '#education' },
-                { label: 'Resume', to: '#resume' },
-                { label: 'Contact', to: '#contact' },
-              ].map((link) => (
-                <a
-                  key={link.to}
-                  href={link.to}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate(link.to);
-                  }}
-                  className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="md:col-span-3 space-y-2">
-            <p className="text-xs font-semibold text-slate-900 dark:text-white">Connect</p>
-            <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
+            <p className="text-sm">
               <a
                 href={`mailto:${profile.email}`}
-                aria-label="Email Muhammad Muazzam"
-                className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                className="text-white hover:text-[#D8B56F] transition-colors"
               >
-                <Mail className="w-4 h-4" />
+                {profile.email}
               </a>
-              <a
-                href={profile.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              {hasConnectedGithub ? (
+            </p>
+          </div>
+
+          <div className="md:col-span-4 space-y-3">
+            <h4 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#D8B56F]">
+              Site
+            </h4>
+            <ul className="grid grid-cols-2 gap-y-2 gap-x-4 text-sm">
+              {[
+                { label: 'About', to: '#about' },
+                { label: 'Expertise', to: '#skills' },
+                { label: 'Projects', to: '#projects' },
+                { label: 'GitHub', to: '#github' },
+                { label: 'Academic', to: '#education' },
+                { label: 'Experience', to: '#experience' },
+                { label: 'Curriculum Vitae', to: '#resume' },
+                { label: 'Contact', to: '#contact' },
+              ].map((link) => (
+                <li key={link.to}>
+                  <a
+                    href={link.to}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(link.to);
+                    }}
+                    className="text-[#E9EEF6] hover:text-[#D8B56F] transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-3 space-y-3">
+            <h4 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#D8B56F]">
+              Profiles
+            </h4>
+            <ul className="space-y-2 text-sm">
+              <li>
                 <a
-                  href={profile.githubUrl}
+                  href={profile.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  className="inline-flex items-center gap-2 text-[#E9EEF6] hover:text-[#D8B56F] transition-colors"
                 >
-                  <Github className="w-4 h-4" />
+                  <Linkedin className="w-4 h-4 shrink-0" />
+                  <span>LinkedIn ↗</span>
                 </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => navigate('#github')}
-                  aria-label="Connect GitHub"
-                  className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
+              </li>
+              <li>
+                <a
+                  href={githubHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-[#E9EEF6] hover:text-[#D8B56F] transition-colors"
                 >
-                  <Github className="w-4 h-4" />
-                </button>
-              )}
-            </div>
+                  <Github className="w-4 h-4 shrink-0" />
+                  <span>GitHub (@{githubHandle}) ↗</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-2 text-[#E9EEF6] hover:text-[#D8B56F] transition-colors"
+                >
+                  <Mail className="w-4 h-4 shrink-0" />
+                  <span>Email ↗</span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
-          <p>{profile.location}</p>
+        <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#A9B7CC]">
+          <span>© {new Date().getFullYear()} {profile.name}. All rights reserved.</span>
+          <span>{profile.location}</span>
         </div>
       </div>
     </footer>

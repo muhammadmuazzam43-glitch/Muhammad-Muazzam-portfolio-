@@ -139,11 +139,11 @@ export const PortfolioEditorModal: React.FC = () => {
       aria-label="Portfolio Content Editor"
     >
       <div
-        className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-200 dark:border-[#182642] bg-white dark:bg-[#0A1222] text-slate-900 dark:text-slate-100 shadow-2xl overflow-hidden"
+        className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-200 dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-slate-900 dark:text-slate-100 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-[#182642] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-[#1F2E46] flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-lg font-bold">Portfolio Content Editor</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -154,7 +154,7 @@ export const PortfolioEditorModal: React.FC = () => {
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#182642] text-xs font-medium hover:border-blue-500 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#1F2E46] text-xs font-medium hover:border-blue-500 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export JSON</span>
@@ -162,7 +162,7 @@ export const PortfolioEditorModal: React.FC = () => {
             <button
               type="button"
               onClick={() => resetToDefaults()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#182642] text-xs font-medium text-rose-500 hover:border-rose-500 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#1F2E46] text-xs font-medium text-rose-500 hover:border-rose-500 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -179,7 +179,7 @@ export const PortfolioEditorModal: React.FC = () => {
         </div>
 
         {/* Tabs */}
-        <div className="px-6 py-2.5 border-b border-slate-200 dark:border-[#182642] flex flex-wrap gap-1.5 bg-slate-50 dark:bg-[#050B16]">
+        <div className="px-6 py-2.5 border-b border-slate-200 dark:border-[#1F2E46] flex flex-wrap gap-1.5 bg-slate-50 dark:bg-[#0F1B2E]">
           {[
             { id: 'profile', label: 'Profile, GitHub & Photo' },
             { id: 'about', label: 'About & Goals' },
@@ -218,7 +218,7 @@ export const PortfolioEditorModal: React.FC = () => {
                     onChange={(e) =>
                       updateData((p) => ({ ...p, profile: { ...p.profile, name: e.target.value } }))
                     }
-                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#182642] bg-slate-50 dark:bg-[#050B16] text-sm"
+                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-sm"
                   />
                 </label>
                 <label className="block">
@@ -234,7 +234,7 @@ export const PortfolioEditorModal: React.FC = () => {
                         profile: { ...p.profile, location: e.target.value },
                       }))
                     }
-                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#182642] bg-slate-50 dark:bg-[#050B16] text-sm"
+                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-sm"
                   />
                 </label>
               </div>
@@ -252,7 +252,7 @@ export const PortfolioEditorModal: React.FC = () => {
                       profile: { ...p.profile, tagline: e.target.value },
                     }))
                   }
-                  className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#182642] bg-slate-50 dark:bg-[#050B16] text-sm"
+                  className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-sm"
                 />
               </label>
 
@@ -269,7 +269,7 @@ export const PortfolioEditorModal: React.FC = () => {
                       profile: { ...p.profile, heroIntro: e.target.value },
                     }))
                   }
-                  className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#182642] bg-slate-50 dark:bg-[#050B16] text-sm"
+                  className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-sm"
                 />
               </label>
 
@@ -284,7 +284,7 @@ export const PortfolioEditorModal: React.FC = () => {
                     onChange={(e) =>
                       updateData((p) => ({ ...p, profile: { ...p.profile, email: e.target.value } }))
                     }
-                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#182642] bg-slate-50 dark:bg-[#050B16] text-sm"
+                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-sm"
                   />
                 </label>
                 <label className="block">
@@ -300,13 +300,13 @@ export const PortfolioEditorModal: React.FC = () => {
                         profile: { ...p.profile, linkedinUrl: e.target.value },
                       }))
                     }
-                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#182642] bg-slate-50 dark:bg-[#050B16] text-sm"
+                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-sm"
                   />
                 </label>
               </div>
 
               {/* GitHub Integration Sync */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-[#182642] bg-slate-50 dark:bg-[#050B16] space-y-2.5">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] space-y-2.5">
                 <p className="text-xs font-semibold">Connected GitHub Account</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <input
@@ -314,7 +314,7 @@ export const PortfolioEditorModal: React.FC = () => {
                     value={githubDraft}
                     onChange={(e) => setGithubDraft(e.target.value)}
                     placeholder="GitHub username or https://github.com/username"
-                    className="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-slate-300 dark:border-[#182642] bg-white dark:bg-[#0A1222] text-xs"
+                    className="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-xs"
                   />
                   <button
                     type="button"
@@ -329,7 +329,7 @@ export const PortfolioEditorModal: React.FC = () => {
                 )}
               </div>
 
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-[#182642] bg-slate-50 dark:bg-[#050B16] space-y-3">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-semibold">Profile Portrait Photograph</p>
                   <button
@@ -385,7 +385,7 @@ export const PortfolioEditorModal: React.FC = () => {
                       }))
                     }
                     placeholder="Or paste an image URL"
-                    className="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-slate-300 dark:border-[#182642] bg-white dark:bg-[#0A1222] text-xs"
+                    className="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-xs"
                   />
                 </div>
               </div>
@@ -407,7 +407,7 @@ export const PortfolioEditorModal: React.FC = () => {
                       profile: { ...p.profile, careerVision: e.target.value },
                     }))
                   }
-                  className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] text-sm"
+                  className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-sm"
                 />
               </label>
 
@@ -430,7 +430,7 @@ export const PortfolioEditorModal: React.FC = () => {
                       },
                     }))
                   }
-                  className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] text-sm leading-relaxed"
+                  className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-sm leading-relaxed"
                 />
               </label>
             </div>
@@ -441,7 +441,7 @@ export const PortfolioEditorModal: React.FC = () => {
               {data.skills.map((group) => (
                 <div
                   key={group.id}
-                  className="p-4 rounded-xl border border-slate-200 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] space-y-2"
+                  className="p-4 rounded-xl border border-slate-200 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] space-y-2"
                 >
                   <p className="text-sm font-semibold">{group.title}</p>
                   <textarea
@@ -459,7 +459,7 @@ export const PortfolioEditorModal: React.FC = () => {
                         ),
                       }));
                     }}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-white dark:bg-[#0B1324] text-xs font-mono"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-xs font-mono"
                   />
                   <p className="text-[11px] text-slate-500">One skill per line</p>
                 </div>
@@ -472,7 +472,7 @@ export const PortfolioEditorModal: React.FC = () => {
               {/* Add New Project Form */}
               <form
                 onSubmit={handleCreateProject}
-                className="p-4 rounded-xl border border-slate-200 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] space-y-3"
+                className="p-4 rounded-xl border border-slate-200 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] space-y-3"
               >
                 <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
                   Add New Project
@@ -483,19 +483,19 @@ export const PortfolioEditorModal: React.FC = () => {
                     value={newProjTitle}
                     onChange={(e) => setNewProjTitle(e.target.value)}
                     placeholder="Project Title"
-                    className="px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-white dark:bg-[#0B1324] text-xs"
+                    className="px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-xs"
                   />
                   <input
                     type="text"
                     value={newProjSubtitle}
                     onChange={(e) => setNewProjSubtitle(e.target.value)}
                     placeholder="Short Subtitle"
-                    className="px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-white dark:bg-[#0B1324] text-xs"
+                    className="px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-xs"
                   />
                   <select
                     value={newProjCategory}
                     onChange={(e) => setNewProjCategory(e.target.value as ProjectCategory)}
-                    className="px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-white dark:bg-[#0B1324] text-xs"
+                    className="px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-xs"
                   >
                     <option value="Systems & SQL">Systems &amp; SQL</option>
                     <option value="Mathematics">Mathematics</option>
@@ -508,7 +508,7 @@ export const PortfolioEditorModal: React.FC = () => {
                   value={newProjSummary}
                   onChange={(e) => setNewProjSummary(e.target.value)}
                   placeholder="Project summary and goals..."
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-white dark:bg-[#0B1324] text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-xs"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <input
@@ -516,7 +516,7 @@ export const PortfolioEditorModal: React.FC = () => {
                     value={newProjTools}
                     onChange={(e) => setNewProjTools(e.target.value)}
                     placeholder="Tools (comma-separated)"
-                    className="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-white dark:bg-[#0B1324] text-xs"
+                    className="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-xs"
                   />
                   <button
                     type="submit"
@@ -534,7 +534,7 @@ export const PortfolioEditorModal: React.FC = () => {
                   <select
                     value={selectedProject?.id || ''}
                     onChange={(e) => setSelectedProjectId(e.target.value)}
-                    className="px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] text-sm font-medium"
+                    className="px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-sm font-medium"
                   >
                     {data.projects.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -556,7 +556,7 @@ export const PortfolioEditorModal: React.FC = () => {
                 </div>
 
                 {selectedProject && (
-                  <div className="space-y-3 p-4 rounded-xl border border-slate-200 dark:border-[#1E2D4A]">
+                  <div className="space-y-3 p-4 rounded-xl border border-slate-200 dark:border-[#1F2E46]">
                     <input
                       type="text"
                       value={selectedProject.title}
@@ -566,7 +566,7 @@ export const PortfolioEditorModal: React.FC = () => {
                           title: e.target.value,
                         })
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] text-sm font-semibold"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-sm font-semibold"
                     />
                     <textarea
                       rows={3}
@@ -577,7 +577,7 @@ export const PortfolioEditorModal: React.FC = () => {
                           overview: e.target.value,
                         })
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] text-xs leading-relaxed"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-xs leading-relaxed"
                     />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input
@@ -590,7 +590,7 @@ export const PortfolioEditorModal: React.FC = () => {
                           })
                         }
                         placeholder="GitHub Repository URL (optional)"
-                        className="px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] text-xs"
+                        className="px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-xs"
                       />
                       <input
                         type="url"
@@ -602,11 +602,11 @@ export const PortfolioEditorModal: React.FC = () => {
                           })
                         }
                         placeholder="Live Demo / Documentation URL (optional)"
-                        className="px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] text-xs"
+                        className="px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-xs"
                       />
                     </div>
                     <div className="pt-2 flex flex-wrap items-center gap-3">
-                      <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#1E2D4A] text-xs font-medium cursor-pointer hover:border-blue-500">
+                      <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#1F2E46] text-xs font-medium cursor-pointer hover:border-blue-500">
                         <Upload className="w-3.5 h-3.5" />
                         <span>Upload Screenshot to Project</span>
                         <input
@@ -655,7 +655,7 @@ export const PortfolioEditorModal: React.FC = () => {
                         education: { ...p.education, semester: e.target.value },
                       }))
                     }
-                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] text-sm"
+                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-sm"
                   />
                 </label>
                 <label className="block">
@@ -671,7 +671,7 @@ export const PortfolioEditorModal: React.FC = () => {
                         education: { ...p.education, period: e.target.value },
                       }))
                     }
-                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] text-sm"
+                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-sm"
                   />
                 </label>
               </div>
@@ -703,7 +703,7 @@ export const PortfolioEditorModal: React.FC = () => {
                         },
                       }))
                     }
-                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] text-xs"
+                    className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] text-xs"
                   />
                 </label>
               ))}
@@ -725,7 +725,7 @@ export const PortfolioEditorModal: React.FC = () => {
               {data.achievements.map((item) => (
                 <div
                   key={item.id}
-                  className="p-4 rounded-xl border border-slate-200 dark:border-[#1E2D4A] bg-slate-50 dark:bg-[#070D19] space-y-2.5"
+                  className="p-4 rounded-xl border border-slate-200 dark:border-[#1F2E46] bg-slate-50 dark:bg-[#0F1B2E] space-y-2.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <input
@@ -741,7 +741,7 @@ export const PortfolioEditorModal: React.FC = () => {
                           ),
                         }))
                       }
-                      className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-white dark:bg-[#0B1324] text-xs font-semibold"
+                      className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-xs font-semibold"
                     />
                     <label className="inline-flex items-center gap-1.5 text-xs">
                       <input
@@ -774,7 +774,7 @@ export const PortfolioEditorModal: React.FC = () => {
                         }))
                       }
                       placeholder="Issuer"
-                      className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-white dark:bg-[#0B1324] text-xs"
+                      className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-xs"
                     />
                     <input
                       type="url"
@@ -788,7 +788,7 @@ export const PortfolioEditorModal: React.FC = () => {
                         }))
                       }
                       placeholder="Credential URL (optional)"
-                      className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#1E2D4A] bg-white dark:bg-[#0B1324] text-xs"
+                      className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] text-xs"
                     />
                   </div>
                 </div>

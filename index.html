@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,6 +13,7 @@
       content="Muhammad Muazzam, BS Mathematics, BZU Multan, CASPAM, Data Analyst, Machine Learning, PostgreSQL, Power BI, FMCG Inventory System, Mathematical Modelling"
     />
     <meta name="author" content="Muhammad Muazzam" />
+    <meta name="theme-color" content="#0B1F3F" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Muhammad Muazzam" />
     <meta
@@ -36,14 +37,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('mm_portfolio_theme');
-          var theme = saved === 'light' ? 'light' : 'dark';
+          var saved = localStorage.getItem('mm_portfolio_theme_v2');
+          var theme = saved === 'dark' ? 'dark' : 'light';
           var root = document.documentElement;
           if (theme === 'dark') {
             root.classList.add('dark');
@@ -75,7 +76,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#F8FAFC] text-slate-900 dark:bg-[#050B16] dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+  <body class="bg-white text-[#2A3648] dark:bg-[#0A1322] dark:text-[#C9D3E1] antialiased selection:bg-[#1F4FD1] selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

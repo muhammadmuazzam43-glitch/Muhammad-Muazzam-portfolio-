@@ -56,13 +56,13 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
   const currentIntercept = 1.08;
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-[#1E2D4A] bg-white dark:bg-[#0B1324] p-5">
+    <div className="rounded-[14px] border border-[#DFE4EB] dark:border-[#1F2E46] bg-white dark:bg-[#0A1322] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
+          <p className="text-xs font-semibold text-[#173DA3] dark:text-[#7EA2FF]">
             Interactive Statistical Learning Concept
           </p>
-          <h4 className="text-base font-semibold text-slate-900 dark:text-white mt-0.5">
+          <h4 className="text-base font-bold text-[#0B1A30] dark:text-[#EEF3FA] mt-0.5">
             {mode === 'regression'
               ? 'Least-Squares Linear Regression & Residual Loss'
               : 'Linear Decision Boundary for Binary Classification'}
@@ -70,14 +70,14 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
         </div>
 
         {!compact && (
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#070D19] border border-slate-200 dark:border-[#1E2D4A]">
+          <div className="flex items-center gap-1 p-1 rounded-[10px] bg-[#F4F6F9] dark:bg-[#0F1B2E] border border-[#DFE4EB] dark:border-[#1F2E46]">
             <button
               type="button"
               onClick={() => setMode('regression')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-[8px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 mode === 'regression'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-600 dark:text-slate-300'
+                  ? 'bg-[#0B1F3F] text-white dark:bg-[#1F4FD1]'
+                  : 'text-[#5B687A] dark:text-[#96A3B6]'
               }`}
             >
               Regression
@@ -85,10 +85,10 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
             <button
               type="button"
               onClick={() => setMode('classification')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-[8px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 mode === 'classification'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-600 dark:text-slate-300'
+                  ? 'bg-[#0B1F3F] text-white dark:bg-[#1F4FD1]'
+                  : 'text-[#5B687A] dark:text-[#96A3B6]'
               }`}
             >
               Classification
@@ -97,7 +97,7 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
         )}
       </div>
 
-      <div className="w-full overflow-hidden rounded-lg bg-slate-50 dark:bg-[#070D19] border border-slate-200 dark:border-[#1E2D4A] p-3">
+      <div className="w-full overflow-hidden rounded-[10px] bg-[#F4F6F9] dark:bg-[#0F1B2E] border border-[#DFE4EB] dark:border-[#1F2E46] p-3">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-auto block"
@@ -109,7 +109,7 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
             y1={pad}
             x2={pad}
             y2={height - pad}
-            className="stroke-slate-400 dark:stroke-slate-600"
+            className="stroke-[#8A95A5] dark:stroke-[#5B687A]"
             strokeWidth="1.2"
           />
           <line
@@ -117,7 +117,7 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
             y1={height - pad}
             x2={width - pad}
             y2={height - pad}
-            className="stroke-slate-400 dark:stroke-slate-600"
+            className="stroke-[#8A95A5] dark:stroke-[#5B687A]"
             strokeWidth="1.2"
           />
 
@@ -136,7 +136,7 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
                       strokeDasharray="3 3"
                       strokeWidth="1.2"
                     />
-                    <circle cx={toX(p.x)} cy={toY(p.y)} r="4.5" fill="#F8FAFC" stroke="#2563EB" strokeWidth="2" />
+                    <circle cx={toX(p.x)} cy={toY(p.y)} r="4.5" fill="#F8FAFC" stroke="#1F4FD1" strokeWidth="2" />
                   </g>
                 );
               })}
@@ -145,7 +145,7 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
                 y1={toY(currentSlope * 0.4 + currentIntercept)}
                 x2={toX(8.8)}
                 y2={toY(currentSlope * 8.8 + currentIntercept)}
-                stroke="#3B82F6"
+                stroke="#1F4FD1"
                 strokeWidth="2.5"
               />
             </>
@@ -156,7 +156,7 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
                 y1={toY(1.2)}
                 x2={toX(8.4)}
                 y2={toY(8.4)}
-                stroke="#3B82F6"
+                stroke="#1F4FD1"
                 strokeWidth="2.5"
               />
               <line
@@ -164,7 +164,7 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
                 y1={toY(1.9)}
                 x2={toX(7.6)}
                 y2={toY(8.8)}
-                stroke="#3B82F6"
+                stroke="#B0873A"
                 strokeWidth="1"
                 strokeDasharray="4 4"
               />
@@ -173,12 +173,12 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
                 y1={toY(0.7)}
                 x2={toX(8.8)}
                 y2={toY(7.6)}
-                stroke="#3B82F6"
+                stroke="#B0873A"
                 strokeWidth="1"
                 strokeDasharray="4 4"
               />
               {CLASS_A.map((p, i) => (
-                <circle key={`a-${i}`} cx={toX(p.x)} cy={toY(p.y)} r="5" fill="#3B82F6" />
+                <circle key={`a-${i}`} cx={toX(p.x)} cy={toY(p.y)} r="5" fill="#1F4FD1" />
               ))}
               {CLASS_B.map((p, i) => (
                 <rect
@@ -188,7 +188,7 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
                   width="9"
                   height="9"
                   rx="2"
-                  fill="#94A3B8"
+                  fill="#B0873A"
                 />
               ))}
             </>
@@ -199,7 +199,7 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
       {!compact && mode === 'regression' && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
           <label className="flex-1 min-w-[200px]">
-            <div className="flex justify-between text-xs text-slate-600 dark:text-slate-300 mb-1">
+            <div className="flex justify-between text-xs text-[#2A3648] dark:text-[#C9D3E1] mb-1">
               <span>Adjust Slope Perturbation (β₁)</span>
               <span className="font-mono tabular-nums">β₁ = {currentSlope.toFixed(2)}</span>
             </div>
@@ -210,12 +210,12 @@ export const MlDecisionExplorer: React.FC<MlDecisionExplorerProps> = ({ compact 
               step={0.5}
               value={slopeOffset}
               onChange={(e) => setSlopeOffset(Number(e.target.value))}
-              className="w-full accent-blue-600 cursor-pointer"
+              className="w-full accent-[#1F4FD1] cursor-pointer"
             />
           </label>
           <div className="text-right">
-            <span className="text-xs text-slate-500 dark:text-slate-400 block">Mean Squared Error</span>
-            <span className="font-mono text-sm font-semibold text-blue-600 dark:text-blue-400 tabular-nums">
+            <span className="text-xs text-[#5B687A] dark:text-[#96A3B6] block">Mean Squared Error</span>
+            <span className="font-mono text-sm font-semibold text-[#173DA3] dark:text-[#7EA2FF] tabular-nums">
               MSE = {mse}
             </span>
           </div>

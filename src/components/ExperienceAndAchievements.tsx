@@ -7,58 +7,60 @@ export const ExperienceAndAchievements: React.FC = () => {
 
   return (
     <>
-      {/* Achievements & Certifications Section */}
+      {/* Achievements & Credentials */}
       <section
         id="achievements"
-        className="py-16 lg:py-24 border-b border-slate-200 dark:border-[#182642] bg-slate-50/70 dark:bg-[#070F1E]"
+        className="py-16 lg:py-24 bg-white dark:bg-[#0A1322] border-b border-[#DFE4EB] dark:border-[#1F2E46]"
       >
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div className="max-w-[1180px] mx-auto px-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end mb-12">
             <div>
-              <p className="font-mono text-xs font-medium uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                06. Verified Milestones &amp; Credentials
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white mt-1.5">
+              <div className="eyebrow-bar text-[#B0873A] dark:text-[#D4AD62] mb-3">
+                Milestones &amp; Credentials
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B1A30] dark:text-[#EEF3FA]">
                 Achievements &amp; Certifications
               </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
-                Verified academic milestones and project progress. Reserved placeholders mark where completed certificates, workshops, or seminar credentials can be added cleanly.
-              </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => openEditorAt('achievements')}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#182642] bg-white dark:bg-[#0A1222] text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-blue-500/60 transition-colors cursor-pointer"
-            >
-              <Pencil className="w-3.5 h-3.5" />
-              <span>Manage Credentials</span>
-            </button>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 md:justify-self-end">
+              <p className="text-sm text-[#5B687A] dark:text-[#96A3B6] max-w-md">
+                Verified academic milestones and project progress, alongside reserved slots for upcoming certificates.
+              </p>
+              <button
+                type="button"
+                onClick={() => openEditorAt('achievements')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-[#DFE4EB] dark:border-[#1F2E46] text-xs font-semibold text-[#0B1A30] dark:text-[#EEF3FA] hover:border-[#C9D1DC] transition-colors shrink-0 cursor-pointer"
+              >
+                <Pencil className="w-3.5 h-3.5" />
+                <span>Manage</span>
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {data.achievements.map((item) => (
               <div
                 key={item.id}
-                className={`p-6 rounded-xl border ${
+                className={`p-6 sm:p-7 rounded-[14px] border ${
                   item.isPlaceholder
-                    ? 'border-dashed border-slate-300 dark:border-[#182642] bg-white/60 dark:bg-[#0A1222]/50'
-                    : 'border-slate-200 dark:border-[#182642] bg-white dark:bg-[#0A1222]'
+                    ? 'border-dashed border-[#C9D1DC] dark:border-[#2B3D5A] bg-[#F4F6F9]/60 dark:bg-[#0F1B2E]/50'
+                    : 'border-[#DFE4EB] dark:border-[#1F2E46] bg-white dark:bg-[#0A1322]'
                 }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-                  <span className="font-medium text-blue-600 dark:text-blue-400">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B687A] dark:text-[#96A3B6]">
+                  <span className="font-semibold text-[#173DA3] dark:text-[#A9C0FF]">
                     {item.category}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     {item.verified ? (
                       <>
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                         <span>Verified</span>
                       </>
                     ) : (
                       <>
-                        <Award className="w-3.5 h-3.5 text-slate-400" />
+                        <Award className="w-3.5 h-3.5 text-[#8A95A5]" />
                         <span>Placeholder Slot</span>
                       </>
                     )}
@@ -67,15 +69,15 @@ export const ExperienceAndAchievements: React.FC = () => {
                   </span>
                 </div>
 
-                <h3 className="font-display text-lg font-semibold text-slate-950 dark:text-white mt-3">
+                <h3 className="font-display text-lg font-bold text-[#0B1A30] dark:text-[#EEF3FA] mt-3">
                   {item.title}
                 </h3>
 
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs font-medium text-[#5B687A] dark:text-[#96A3B6] mt-1">
                   {item.issuer}
                 </p>
 
-                <p className="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                <p className="text-sm text-[#2A3648] dark:text-[#C9D3E1] mt-3 leading-relaxed">
                   {item.description}
                 </p>
 
@@ -84,9 +86,9 @@ export const ExperienceAndAchievements: React.FC = () => {
                     href={item.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 dark:text-blue-400 mt-4 hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#173DA3] dark:text-[#A9C0FF] mt-4 hover:underline"
                   >
-                    <span>Verify Credential</span>
+                    <span>Verify credential</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -96,47 +98,49 @@ export const ExperienceAndAchievements: React.FC = () => {
         </div>
       </section>
 
-      {/* Practical Learning & Experience Timeline (Truthful, Zero Fake Employment) */}
+      {/* Chronological Development Log (styled like drimranjavaid.com's .pub-list) */}
       <section
         id="experience"
-        className="py-16 lg:py-24 border-b border-slate-200 dark:border-[#182642]"
+        className="py-16 lg:py-24 bg-[#F4F6F9] dark:bg-[#0F1B2E] border-b border-[#DFE4EB] dark:border-[#1F2E46]"
       >
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="mb-12">
-            <p className="font-mono text-xs font-medium uppercase tracking-wider text-blue-600 dark:text-blue-400">
-              07. Practical Development &amp; Learning
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white mt-1.5">
-              Academic Projects &amp; Technical Experience
-            </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
-              An honest timeline of independent software engineering, mathematical research, and hands-on technical experimentation.
+        <div className="max-w-[1180px] mx-auto px-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end mb-10">
+            <div>
+              <div className="eyebrow-bar text-[#B0873A] dark:text-[#D4AD62] mb-3">
+                Development Log
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B1A30] dark:text-[#EEF3FA]">
+                Academic Projects &amp; Practical Focus
+              </h2>
+            </div>
+            <p className="text-sm text-[#5B687A] dark:text-[#96A3B6] md:justify-self-end max-w-md">
+              An honest record of independent software design, mathematical research, and hands-on technical experimentation.
             </p>
           </div>
 
-          <div className="divide-y divide-slate-200 dark:divide-[#182642] border-t border-b border-slate-200 dark:border-[#182642]">
+          <ul className="divide-y divide-[#DFE4EB] dark:divide-[#1F2E46] border-y border-[#DFE4EB] dark:border-[#1F2E46]">
             {data.timeline.map((item) => (
-              <div
+              <li
                 key={item.id}
-                className="py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start"
+                className="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-start"
               >
-                <div className="lg:col-span-4">
-                  <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
+                <div className="md:col-span-3">
+                  <p className="font-display text-sm font-bold text-[#173DA3] dark:text-[#A9C0FF]">
                     {item.type}
                   </p>
-                  <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
+                  <p className="text-xs text-[#5B687A] dark:text-[#96A3B6] mt-0.5">
                     {item.period} · {item.context}
                   </p>
                 </div>
 
-                <div className="lg:col-span-8">
-                  <h3 className="font-display text-lg font-semibold text-slate-950 dark:text-white">
+                <div className="md:col-span-9">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-[#0B1A30] dark:text-[#EEF3FA]">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#2A3648] dark:text-[#C9D3E1] mt-1.5 leading-relaxed">
                     {item.description}
                   </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-slate-500 dark:text-slate-400">
+                  <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[#5B687A] dark:text-[#96A3B6]">
                     {item.focusAreas.map((area, idx) => (
                       <React.Fragment key={area}>
                         <span>{area}</span>
@@ -145,9 +149,9 @@ export const ExperienceAndAchievements: React.FC = () => {
                     ))}
                   </div>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
     </>

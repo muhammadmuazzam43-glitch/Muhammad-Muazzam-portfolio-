@@ -4,7 +4,12 @@ import {
   PortfolioData,
   ProjectItem,
 } from '../types/portfolio';
-import { DEFAULT_PORTFOLIO_DATA, PERMANENT_PORTRAIT_URL } from '../data/defaultPortfolio';
+import {
+  DEFAULT_PORTFOLIO_DATA,
+  PERMANENT_GITHUB_URL,
+  PERMANENT_GITHUB_USERNAME,
+  PERMANENT_PORTRAIT_URL,
+} from '../data/defaultPortfolio';
 
 type ThemeMode = 'dark' | 'light';
 
@@ -33,7 +38,7 @@ interface PortfolioContextValue {
 
 const STORAGE_KEY = 'mm_portfolio_data_v2';
 const LEGACY_STORAGE_KEY = 'mm_portfolio_data_v1';
-const THEME_KEY = 'mm_portfolio_theme';
+const THEME_KEY = 'mm_portfolio_theme_v2';
 const OLD_SYSTEM_PORTRAIT = '/src/assets/images/muazzam_profile_portrait_1795361211252.jpg';
 
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
@@ -72,15 +77,14 @@ function sanitizeStoredData(parsed: Partial<PortfolioData>): PortfolioData {
   }
   mergedProfile.portraitIsPlaceholder = false;
 
-  // Clean up legacy placeholder GitHub URL
+  // Ensure valid GitHub profile URL defaults to the owner's official GitHub profile
   const derivedUsername =
     parseGithubUsernameFromUrl(mergedProfile.githubUsername) ||
-    parseGithubUsernameFromUrl(mergedProfile.githubUrl);
+    parseGithubUsernameFromUrl(mergedProfile.githubUrl) ||
+    PERMANENT_GITHUB_USERNAME;
 
   mergedProfile.githubUsername = derivedUsername;
-  mergedProfile.githubUrl = derivedUsername
-    ? `https://github.com/${derivedUsername}`
-    : 'https://github.com';
+  mergedProfile.githubUrl = `https://github.com/${derivedUsername}`;
 
   return {
     ...DEFAULT_PORTFOLIO_DATA,
@@ -110,9 +114,9 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
       const saved = localStorage.getItem(THEME_KEY);
-      return saved === 'light' ? 'light' : 'dark';
+      return saved === 'dark' ? 'dark' : 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 
@@ -171,7 +175,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           typeof json.config.githubUsername === 'string' ? json.config.githubUsername.trim() : '';
 
         setData((prev) => {
-          const nextUser = serverUser || prev.profile.githubUsername || '';
+          const nextUser = serverUser || prev.profile.githubUsername || PERMANENT_GITHUB_USERNAME;
           return {
             ...prev,
             profile: {
@@ -182,7 +186,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
                   : PERMANENT_PORTRAIT_URL,
               portraitIsPlaceholder: false,
               githubUsername: nextUser,
-              githubUrl: nextUser ? `https://github.com/${nextUser}` : prev.profile.githubUrl,
+              githubUrl: nextUser ? `https://github.com/${nextUser}` : PERMANENT_GITHUB_URL,
               linkedinUrl:
                 json.config.linkedinUrl && json.config.linkedinUrl.trim()
                   ? json.config.linkedinUrl
@@ -297,7 +301,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       profile: {
         ...prev.profile,
         githubUsername: '',
-        githubUrl: 'https://github.com',
+        githubUrl: PERMANENT_GITHUB_URL,
       },
     }));
     setGithubData(null);
