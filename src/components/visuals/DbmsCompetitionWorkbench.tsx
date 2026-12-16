@@ -104,6 +104,61 @@ const ERD_ENTITIES = [
   },
 ] as const;
 
+const POSTGRES_DDL: Record<string, string> = {
+  categories: `CREATE TABLE categories (
+  category_id SERIAL PRIMARY KEY,
+  category_name VARCHAR(80) NOT NULL UNIQUE
+);`,
+  suppliers: `CREATE TABLE suppliers (
+  supplier_id SERIAL PRIMARY KEY,
+  supplier_name VARCHAR(120) NOT NULL UNIQUE,
+  avg_lead_days NUMERIC(4,1) NOT NULL CHECK (avg_lead_days >= 0),
+  on_time_rate INT NOT NULL CHECK (on_time_rate BETWEEN 0 AND 100),
+  is_active BOOLEAN NOT NULL DEFAULT TRUE
+);`,
+  products: `CREATE TABLE products (
+  product_id SERIAL PRIMARY KEY,
+  sku_code VARCHAR(40) NOT NULL UNIQUE,
+  product_name VARCHAR(140) NOT NULL,
+  category_id INT NOT NULL REFERENCES categories(category_id),
+  supplier_id INT NOT NULL REFERENCES suppliers(supplier_id),
+  unit_price NUMERIC(10,2) NOT NULL CHECK (unit_price >= 0),
+  reorder_point INT NOT NULL CHECK (reorder_point >= 0)
+);`,
+  warehouses: `CREATE TABLE warehouses (
+  warehouse_id SERIAL PRIMARY KEY,
+  warehouse_name VARCHAR(100) NOT NULL UNIQUE,
+  city VARCHAR(60) NOT NULL
+);`,
+  product_batches: `CREATE TABLE product_batches (
+  batch_id SERIAL PRIMARY KEY,
+  batch_code VARCHAR(40) NOT NULL UNIQUE,
+  product_id INT NOT NULL REFERENCES products(product_id),
+  warehouse_id INT NOT NULL REFERENCES warehouses(warehouse_id),
+  expiry_date DATE NOT NULL,
+  qty_available INT NOT NULL CHECK (qty_available >= 0)
+);
+CREATE INDEX idx_batches_product_expiry ON product_batches(product_id, expiry_date);`,
+  stock_movements: `CREATE TABLE stock_movements (
+  movement_id SERIAL PRIMARY KEY,
+  batch_id INT NOT NULL REFERENCES product_batches(batch_id),
+  movement_type VARCHAR(12) NOT NULL CHECK (movement_type IN ('IN','OUT','EXPIRED')),
+  quantity_delta INT NOT NULL CHECK (quantity_delta <> 0),
+  actor_role VARCHAR(40) NOT NULL,
+  reference_note TEXT NOT NULL,
+  recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);`,
+  sales_transactions: `CREATE TABLE sales_transactions (
+  sale_id SERIAL PRIMARY KEY,
+  warehouse_id INT NOT NULL REFERENCES warehouses(warehouse_id),
+  batch_id INT NOT NULL REFERENCES product_batches(batch_id),
+  product_id INT NOT NULL REFERENCES products(product_id),
+  quantity_sold INT NOT NULL CHECK (quantity_sold > 0),
+  total_amount NUMERIC(12,2) NOT NULL CHECK (total_amount >= 0),
+  sold_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);`,
+};
+
 type SqlPresetId =
   | 'restock'
   | 'fefo'
@@ -406,6 +461,46 @@ export const DbmsCompetitionWorkbench: React.FC<DbmsCompetitionWorkbenchProps> =
     }
   };
 
+  const handleRunQuickDemo = async () => {
+    if (!db) return;
+    const candidateBatch =
+      db.product_batches.find((b) => b.qty_available >= 5) || db.product_batches[0];
+    if (!candidateBatch) return;
+    setActiveTab('live-app');
+    setActorRole('pos_operator');
+    setSelectedBatchId(candidateBatch.batch_id);
+    setMovementType('OUT');
+    setTxQty('5');
+    setTxNote('COMP351-LIVE-DEMO-SALE');
+    setBusy(true);
+    try {
+      const resp = await fetch('/api/dbms/transactions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          batchId: candidateBatch.batch_id,
+          movementType: 'OUT',
+          quantity: 5,
+          actorRole: 'pos_operator',
+          referenceNote: 'COMP351-LIVE-DEMO-SALE',
+        }),
+      });
+      const json = (await resp.json()) as DbmsOperationResponse;
+      if (json.ok && json.db && json.summary) {
+        setDb(json.db);
+        setSummary(json.summary);
+        setOpFeedback({
+          ok: true,
+          message: `Demo Walkthrough Executed · ${json.message}`,
+          sql: json.sqlExecuted,
+          tables: json.tablesTouched || [],
+        });
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
   // Compute live SQL Playground query result against active database
   const sqlQueryOutput = useMemo(() => {
     if (!db || !summary) return { columns: [] as string[], rows: [] as (string | number | boolean)[][] };
@@ -626,6 +721,15 @@ export const DbmsCompetitionWorkbench: React.FC<DbmsCompetitionWorkbenchProps> =
               </span>
             </span>
           )}
+          <button
+            type="button"
+            onClick={handleRunQuickDemo}
+            disabled={busy || !db}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-[#D8B56F] hover:bg-[#c9a359] text-[#0B1F3F] text-xs font-bold transition-colors cursor-pointer disabled:opacity-60"
+          >
+            <Play className="w-3.5 h-3.5" />
+            <span>Run 1-Click Demo Sale</span>
+          </button>
           <button
             type="button"
             onClick={handleResetDb}
@@ -1090,6 +1194,72 @@ export const DbmsCompetitionWorkbench: React.FC<DbmsCompetitionWorkbenchProps> =
                     </div>
                   </div>
                 </div>
+
+                {/* Live FEFO Batch Inventory & Expiry Queue Table */}
+                <div className="rounded-[14px] border border-[#DFE4EB] dark:border-[#1F2E46] overflow-hidden">
+                  <div className="px-4 py-3 bg-[#F4F6F9] dark:bg-[#0F1B2E] border-b border-[#DFE4EB] dark:border-[#1F2E46] flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-[#0B1A30] dark:text-[#EEF3FA]">
+                      Live Batch Inventory &amp; FEFO Dispatch Queue (Ordered by Earliest Expiry)
+                    </span>
+                    <span className="font-mono text-xs text-[#173DA3] dark:text-[#A9C0FF]">
+                      {db.product_batches.length} Batches · Multi-Warehouse
+                    </span>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-[#DFE4EB] dark:border-[#1F2E46] text-[#5B687A] dark:text-[#96A3B6]">
+                          <th className="py-2.5 px-4 font-semibold">Batch</th>
+                          <th className="py-2.5 px-4 font-semibold">Product (SKU)</th>
+                          <th className="py-2.5 px-4 font-semibold">Warehouse</th>
+                          <th className="py-2.5 px-4 font-semibold">Expiry Date</th>
+                          <th className="py-2.5 px-4 font-semibold">Available Qty</th>
+                          <th className="py-2.5 px-4 font-semibold">FEFO Status</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#DFE4EB] dark:divide-[#1F2E46]">
+                        {[...db.product_batches]
+                          .sort((a, b) => a.expiry_date.localeCompare(b.expiry_date))
+                          .map((batch) => {
+                            const product = db.products.find((p) => p.product_id === batch.product_id);
+                            const warehouse = db.warehouses.find((w) => w.warehouse_id === batch.warehouse_id);
+                            const nearExp = summary.expiryAlerts.find((q) => q.batch_id === batch.batch_id);
+                            return (
+                              <tr key={batch.batch_id} className="text-[#2A3648] dark:text-[#C9D3E1]">
+                                <td className="py-2.5 px-4 font-mono font-semibold text-[#173DA3] dark:text-[#A9C0FF]">
+                                  {batch.batch_code}
+                                </td>
+                                <td className="py-2.5 px-4">
+                                  <span className="font-semibold text-[#0B1A30] dark:text-[#EEF3FA]">
+                                    {product?.product_name}
+                                  </span>
+                                  <span className="block font-mono text-[11px] text-[#5B687A] dark:text-[#96A3B6]">
+                                    {product?.sku_code}
+                                  </span>
+                                </td>
+                                <td className="py-2.5 px-4">{warehouse?.warehouse_name}</td>
+                                <td className="py-2.5 px-4 font-mono tabular-nums">{batch.expiry_date}</td>
+                                <td className="py-2.5 px-4 font-mono font-bold tabular-nums">
+                                  {batch.qty_available}
+                                </td>
+                                <td className="py-2.5 px-4 font-mono text-[11px]">
+                                  {batch.qty_available === 0 ? (
+                                    <span className="text-rose-600 dark:text-rose-400 font-semibold">DEPLETED</span>
+                                  ) : nearExp ? (
+                                    <span className="text-[#B0873A] dark:text-[#D8B56F] font-semibold">
+                                      DISPATCH FIRST ({nearExp.days_remaining}d left)
+                                    </span>
+                                  ) : (
+                                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">HEALTHY</span>
+                                  )}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -1219,6 +1389,65 @@ export const DbmsCompetitionWorkbench: React.FC<DbmsCompetitionWorkbenchProps> =
                     </p>
                   </div>
                 </div>
+
+                {/* Live Sample Records & PostgreSQL DDL for Selected Table */}
+                {(() => {
+                  const rows = (db[activeErdEntity.id as keyof DbmsInventoryDatabase] as unknown[]) || [];
+                  const sampleCols =
+                    rows.length > 0 && typeof rows[0] === 'object' && rows[0] !== null
+                      ? Object.keys(rows[0] as Record<string, unknown>)
+                      : [];
+                  return (
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                      <div className="lg:col-span-7 rounded-[14px] border border-[#DFE4EB] dark:border-[#1F2E46] overflow-hidden">
+                        <div className="px-4 py-3 bg-[#F4F6F9] dark:bg-[#0F1B2E] border-b border-[#DFE4EB] dark:border-[#1F2E46] flex items-center justify-between">
+                          <span className="text-xs font-bold text-[#0B1A30] dark:text-[#EEF3FA] font-mono">
+                            Live Sample Records · {activeErdEntity.label}
+                          </span>
+                          <span className="font-mono text-xs text-[#173DA3] dark:text-[#A9C0FF]">
+                            {rows.length} row(s)
+                          </span>
+                        </div>
+                        <div className="overflow-x-auto max-h-64">
+                          <table className="w-full text-left text-xs">
+                            <thead>
+                              <tr className="border-b border-[#DFE4EB] dark:border-[#1F2E46] text-[#5B687A] dark:text-[#96A3B6]">
+                                {sampleCols.map((col) => (
+                                  <th key={col} className="py-2 px-3 font-mono font-semibold whitespace-nowrap">
+                                    {col}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#DFE4EB] dark:divide-[#1F2E46]">
+                              {rows.slice(0, 8).map((row, idx) => {
+                                const rec = row as Record<string, unknown>;
+                                return (
+                                  <tr key={idx} className="text-[#2A3648] dark:text-[#C9D3E1]">
+                                    {sampleCols.map((col) => (
+                                      <td key={col} className="py-2 px-3 font-mono whitespace-nowrap">
+                                        {String(rec[col] ?? '')}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                );
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <div className="lg:col-span-5 space-y-2">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#173DA3] dark:text-[#A9C0FF]">
+                          PostgreSQL DDL · {activeErdEntity.label}
+                        </p>
+                        <pre className="p-4 rounded-[12px] bg-[#0B1F3F] text-[#D9F6EF] font-mono text-xs overflow-x-auto leading-relaxed">
+                          {POSTGRES_DDL[activeErdEntity.id] || ''}
+                        </pre>
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
             )}
 

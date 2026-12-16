@@ -124,8 +124,15 @@ export const HeroSection: React.FC = () => {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => navigate('#projects')}
+                  onClick={() => navigate('#dbms-preview')}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-white hover:bg-[#E9EEF6] text-[#0B1F3F] text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  Live DBMS preview
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('#projects')}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] border border-[#D8B56F]/60 hover:bg-[#D8B56F]/15 text-[#F6E5BE] text-sm font-semibold transition-colors cursor-pointer"
                 >
                   Explore projects
                 </button>
